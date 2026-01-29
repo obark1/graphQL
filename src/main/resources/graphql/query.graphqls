@@ -1,0 +1,18 @@
+type Query {
+    accounts(minBalance: Float, maxBalance: Float): [BankAccount]
+    accountById(accountId: ID): BankAccount
+}
+
+type Mutation {
+    addAccount(account: BankAccountInput): Boolean
+    editAccount(account: BankAccountInput): BankAccount
+    deleteAccount(id: Int): Boolean
+}
+
+input BankAccountInput {
+    id: ID
+    clientId: Int
+    currency: Currency
+    balance: Float
+    status: String
+}
